@@ -1,0 +1,21 @@
+[
+  {"name": "سكاي نيوز عربية", "url": "https://www.skynewsarabia.com/rss.xml", "sitemap": "https://www.skynewsarabia.com/sitemaps/sitemap.xml", "archive": true},
+  {"name": "بي بي سي عربي", "url": "https://feeds.bbci.co.uk/arabic/rss.xml"},
+  {"name": "DW عربية", "url": "https://rss.dw.com/rdf/rss-ar-all"},
+  {"name": "أخبار الأمم المتحدة", "url": "https://news.un.org/feed/subscribe/ar/news/all/rss.xml"},
+  {"name": "RT عربي", "url": "https://rtarabic.com/rss/"},
+  {"name": "CNN بالعربية", "url": "https://arabic.cnn.com/api/v1/rss/rss.xml"},
+  {"name": "يورونيوز", "url": "https://arabic.euronews.com/rss"},
+  {"name": "العربية", "url": "https://www.alarabiya.net/feed/rss2/ar.xml"},
+  {"name": "الشرق الأوسط", "url": "https://aawsat.com/feed"},
+  {"name": "الأناضول", "url": "https://www.aa.com.tr/ar/rss/default?cat=live"},
+  {"name": "هسبريس", "url": "https://www.hespress.com/feed"},
+  {"name": "BBC News", "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "lang": "en"},
+  {"name": "BBC Sport", "url": "https://feeds.bbci.co.uk/sport/rss.xml", "lang": "en"},
+  {"name": "BBC Business", "url": "https://feeds.bbci.co.uk/news/business/rss.xml", "lang": "en"},
+  {"name": "DW English", "url": "https://rss.dw.com/rdf/rss-en-all", "lang": "en"},
+  {"name": "UN News", "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml", "lang": "en"},
+  {"name": "The Guardian", "url": "https://www.theguardian.com/world/rss", "lang": "en"},
+  {"name": "Euronews", "url": "https://www.euronews.com/rss", "lang": "en"},
+  {"name": "Arab News", "url": "https://www.arabnews.com/rss.xml", "lang": "en"}
+]
