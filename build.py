@@ -1,4 +1,5 @@
 """يسحب خلاصات RSS من sources.json ويبني site/index.html. بدون مكتبات خارجية."""
+import shutil
 import html, json, re, sys, urllib.request
 from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
@@ -256,6 +257,7 @@ def main():
     english_all = merge(english, recent(briefs("en"), YEAR))
     everything = sorted(merge(items, recent(briefs(), YEAR), archive) + english_all, key=lambda i: i["date"], reverse=True)
     out = HERE / "site"; out.mkdir(exist_ok=True)
+    shutil.copytree(HERE / "static", out, dirs_exist_ok=True)
     (out / "news.json").write_text(pack(everything), encoding="utf-8")
     (out / "index.html").write_text(render(items, now, english or english_all), encoding="utf-8")
     print(f"built: {len(items)} ar + {len(english)} en from feeds, {len(everything)} searchable")
