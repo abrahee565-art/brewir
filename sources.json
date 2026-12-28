@@ -6,7 +6,6 @@
   {"name": "RT عربي", "url": "https://rtarabic.com/rss/"},
   {"name": "CNN بالعربية", "url": "https://arabic.cnn.com/api/v1/rss/rss.xml"},
   {"name": "يورونيوز", "url": "https://arabic.euronews.com/rss"},
-  {"name": "العربية", "url": "https://www.alarabiya.net/feed/rss2/ar.xml"},
   {"name": "الشرق الأوسط", "url": "https://aawsat.com/feed"},
   {"name": "الأناضول", "url": "https://www.aa.com.tr/ar/rss/default?cat=live"},
   {"name": "هسبريس", "url": "https://www.hespress.com/feed"},
@@ -16,6 +15,5 @@
   {"name": "DW English", "url": "https://rss.dw.com/rdf/rss-en-all", "lang": "en"},
   {"name": "UN News", "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml", "lang": "en"},
   {"name": "The Guardian", "url": "https://www.theguardian.com/world/rss", "lang": "en"},
-  {"name": "Euronews", "url": "https://www.euronews.com/rss", "lang": "en"},
-  {"name": "Arab News", "url": "https://www.arabnews.com/rss.xml", "lang": "en"}
+  {"name": "Euronews", "url": "https://www.euronews.com/rss", "lang": "en"}
 ]
