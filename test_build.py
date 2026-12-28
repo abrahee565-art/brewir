@@ -39,7 +39,7 @@ def test_section(title, want):
 
 
 def item(title, hours, source="م"):
-    return {"title": title, "link": "https://a.example/?a=1&b=2", "date": NOW - timedelta(hours=hours), "source": source, "text": "", "image": "", "section": build.OTHER}
+    return {"title": title, "link": "https://a.example/?a=1&b=2", "date": NOW - timedelta(hours=hours), "source": source, "text": "", "section": build.OTHER}
 
 
 def test_select_dedupes_drops_old_and_sorts():
@@ -125,3 +125,11 @@ def test_world_countries(text, want):
 def test_world_countries_english():
     assert build.find_en("U.S. and Russia hold talks") == ["أمريكا", "روسيا"]
     assert build.find_en("Tell us about South America") == []
+
+
+def test_page_never_shows_photos():
+    x = ("<rss><channel><item><title>خبر</title><link>https://a.example/1</link><pubDate>Mon, 28 Dec 2026 09:00:00 GMT</pubDate>"
+         "<enclosure url='https://a.example/p.jpg' type='image/jpeg'/><description>&lt;img src='https://a.example/q.jpg'&gt; نص</description></item></channel></rss>").encode()
+    got = build.parse(x, "م")
+    page = build.render(got, NOW, got)
+    assert got and "<img" not in page and ".jpg" not in page and ".jpg" not in build.pack(got)

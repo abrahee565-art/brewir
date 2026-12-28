@@ -72,15 +72,13 @@ def parse(data, source, lang="ar"):
         raise ValueError("XML entities are not accepted")
     out = []
     for item in (e for e in ET.fromstring(data).iter() if local(e.tag) in ("item", "entry")):
-        got, tags, image = {}, [], ""
+        got, tags = {}, []
         for c in item:
             k = local(c.tag)
             if k == "category":
                 tags.append(c.text or c.get("term") or "")
             elif k == "link":
                 got.setdefault("link", (c.text or c.get("href") or "").strip())
-            elif k in ("enclosure", "thumbnail", "content") and c.get("url") and "video" not in (c.get("type") or "") and "audio" not in (c.get("type") or ""):
-                image = image or c.get("url")
             else:
                 got.setdefault(k, c.text)
         title, link = clean(got.get("title")), got.get("link", "")
@@ -90,7 +88,6 @@ def parse(data, source, lang="ar"):
         text = clean(got.get("description") or got.get("summary"))
         out.append({"title": title, "link": link, "date": date, "source": source,
                     "text": text if len(text) <= 220 else text[:220].rsplit(" ", 1)[0] + "…",
-                    "image": image if image.startswith("https://") else "",
                     "section": section(title, " ".join(tags), link, lang), "lang": lang})
     return out
 
@@ -109,7 +106,7 @@ def parse_sitemap(data, source):
             continue
         title = slug[1].replace("-", " ")
         cap = next((clean(c.text) for i in u if local(i.tag) == "image" for c in i if local(c.tag) == "caption"), "")
-        out.append({"title": title, "link": link, "date": date, "source": source, "text": cap, "image": "",
+        out.append({"title": title, "link": link, "date": date, "source": source, "text": cap,
                     "section": section(title, "", link), "kind": "link"})
     return out
 
@@ -163,7 +160,7 @@ def pack(items):
 def unpack(path):
     if not path.exists():
         return []
-    return [{"title": r["t"], "link": r["l"], "date": datetime.fromisoformat(r["d"]), "source": r["s"], "text": r["x"], "image": "",
+    return [{"title": r["t"], "link": r["l"], "date": datetime.fromisoformat(r["d"]), "source": r["s"], "text": r["x"],
              "section": r["c"], "kind": r["n"], "lang": r.get("g", "ar")} for r in json.loads(path.read_text(encoding="utf-8"))]
 
 
@@ -180,16 +177,15 @@ def briefs(lang="ar"):
     rows = json.loads((HERE / "briefs.json").read_text(encoding="utf-8"))
     x = "_en" if lang == "en" else ""
     return [{"title": b["title" + x], "text": b["text" + x], "link": b["link"], "section": b["section"], "source": SOURCES_EN.get(b["source"], b["source"]) if x else b["source"],
-             "date": datetime.fromisoformat(b["date"] + "T06:00:00+00:00"), "image": "", "kind": "brief", "lang": lang} for b in rows if b.get("title" + x)]
+             "date": datetime.fromisoformat(b["date"] + "T06:00:00+00:00"), "kind": "brief", "lang": lang} for b in rows if b.get("title" + x)]
 
 
 def card(i, big=False):
     e = {k: html.escape(str(v), quote=True) for k, v in i.items() if k != "date"}
     e["title"] = re.sub(r"(\d)-(\d)", "\\1\u2060-\u2060\\2", e["title"])  # لا تنكسر النتيجة 1-0 على سطرين
-    img = f'<img src="{e["image"]}" alt="" loading="lazy" referrerpolicy="no-referrer">' if i["image"] else ""
     h = "h2" if big else "h3"
     p = f'<p>{e["text"]}</p>' if i["text"] and i["text"] != i["title"] else ""
-    return (f'<article data-s="{e["section"]}" data-src="{e["source"]}">{img}<{h}><a href="{e["link"]}" target="_blank" rel="noopener">{e["title"]}</a></{h}>'
+    return (f'<article data-s="{e["section"]}" data-src="{e["source"]}"><{h}><a href="{e["link"]}" target="_blank" rel="noopener">{e["title"]}</a></{h}>'
             f'{p}<small><b>{e["source"]}</b> <time datetime="{i["date"].isoformat()}">{i["date"]:%Y-%m-%d %H:%M} UTC</time></small></article>')
 
 
