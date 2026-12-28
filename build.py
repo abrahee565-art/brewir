@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
-from countries import COUNTRIES, NAMES_EN, find, find_en
+from countries import ARAB, WORLD, NAMES_EN, find, find_en
 
 HERE = Path(__file__).parent
 MAX_AGE, KEEP, PER_SOURCE, PER_SECTION = timedelta(hours=48), timedelta(days=31), 40, 12
@@ -171,7 +171,8 @@ SOURCES_EN = {"وام": "WAM", "ماسبيرو": "Maspero", "يورونيوز": 
               "موزاييك": "Mosaique FM", "الشعب الجزائرية": "Ech-Chaab", "الجزيرة": "Al Jazeera", "وكالة الأنباء العمانية": "Oman News Agency", "العربي": "Al Araby TV", "سكاي نيوز عربية": "Sky News Arabia",
               "إذاعة عموم الهند": "All India Radio", "غلف نيوز": "Gulf News", "خليج تايمز": "Khaleej Times", "أخبار الأمم المتحدة": "UN News", "شفق نيوز": "Shafaq News",
               "الاقتصادية": "Al Eqtisadiah", "الهيئة العامة للإحصاء": "GASTAT", "الأهرام أونلاين": "Ahram Online", "كوبرنيكوس": "Copernicus", "ويكيبيديا": "Wikipedia",
-              "الشرق الأوسط": "Asharq Al-Awsat", "النهار": "An-Nahar"}
+              "الشرق الأوسط": "Asharq Al-Awsat", "النهار": "An-Nahar", "نيبون دوت كوم": "Nippon.com", "سكاي سبورتس": "Sky Sports", "الاتحاد الأوروبي لكرة القدم": "UEFA",
+              "مؤسسة نوبل": "The Nobel Foundation", "سعودي غازيت": "Saudi Gazette", "يو إس نيوز": "U.S. News"}
 
 
 def briefs(lang="ar"):
@@ -225,7 +226,7 @@ def render(items, now, english=()):
     parts = {"FRONT": front(items, "ar") + front(english, "en"), "BLOCKS": blocks(items, "ar") + blocks(english, "en"), "NOW": now.isoformat(),
              "NAV": "".join(f'<button aria-pressed="false" data-f="{s}" data-en="{esc(SECTIONS_EN[s][0])}">{s}</button>' for s in [OTHER, *SECTIONS]),
              "SOURCES": f'<span data-l="ar">{names(items, "، ")}</span><span data-l="en" hidden>{names(english, ", ")}</span>',
-             "COUNTRIES": "".join(f'<button aria-pressed="false" data-k="{c}" data-en="{NAMES_EN[c]}">{c}</button>' for c in COUNTRIES)}
+             "COUNTRIES": "".join(f'<h3 data-en="{en}">{ar}</h3>' + "".join(f'<button aria-pressed="false" data-k="{c}" data-en="{NAMES_EN[c]}">{c}</button>' for c in group) for ar, en, group in (("الدول العربية", "Arab countries", ARAB), ("العالم", "World", WORLD)))}
     page = (HERE / "template.html").read_text(encoding="utf-8")
     return re.sub(r"\{\{(\w+)\}\}", lambda m: parts[m[1]], page)
 

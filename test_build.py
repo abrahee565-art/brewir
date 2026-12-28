@@ -99,3 +99,29 @@ def test_briefs_have_unique_links_and_english():
     rows = build.briefs()
     assert len({b["link"] for b in rows}) == len(rows) == len(build.merge(rows))
     assert not [b for b in build.briefs("en") if any("\u0621" <= c <= "\u064a" for c in b["title"] + b["text"] + b["source"])]
+
+
+def test_every_country_has_flag_colours():
+    page = (build.Path(build.__file__).parent / "template.html").read_text(encoding="utf-8")
+    flags = page[page.index("flags={"):page.index("function dress")]
+    import countries
+    assert not [c for c in countries.COUNTRIES if f"'{c}':[" not in flags]
+
+
+@pytest.mark.parametrize("text,want", [
+    ("ترامب يلتقي الرئيس الصيني في بكين", ["أمريكا", "الصين"]),
+    ("تركي آل الشيخ يعلن موعد النزال", []),
+    ("الرئيس التركي يصل أنقرة", ["تركيا"]),
+    ("سيول تجتاح القرى ومجرى النهر", []),
+    ("نهائي كوبا أمريكا", []),
+    ("المستشار الألماني يزور ألمانيا الشرقية سابقًا", ["ألمانيا"]),
+    ("دول أمريكا اللاتينية تجتمع", []),
+    ("كوريا الشمالية تطلق صاروخًا", ["كوريا الشمالية"]),
+])
+def test_world_countries(text, want):
+    assert sorted(build.find(text)) == sorted(want)
+
+
+def test_world_countries_english():
+    assert build.find_en("U.S. and Russia hold talks") == ["أمريكا", "روسيا"]
+    assert build.find_en("Tell us about South America") == []
